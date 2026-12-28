@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff9f1">
+  <title>Morrow — Your journey. Your pace.</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="brand">morrow<span class="brand-dot">.</span></div>
+        <div class="tagline">YOUR JOURNEY. YOUR PACE.</div>
+      </div>
+      <div class="date-pill" id="todayDate"></div>
+    </header>
+
+    <main id="appMain">
+      <section class="page active" id="page-today">
+        <div class="welcome">
+          <div>
+            <p class="eyebrow">A LITTLE PROGRESS, EVERY DAY</p>
+            <h1>Today, at your pace.</h1>
+          </div>
+          <div class="heart-mark">♡</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="eyebrow">DAILY CALORIES</span>
+            <div class="calorie-number"><span id="todayCalories">0</span><small> kcal</small></div>
+            <p><span id="remainingCalories">—</span> remaining of your daily goal</p>
+          </div>
+          <div class="progress-ring" id="dailyRing"><div><strong id="ringPercent">0%</strong><span>of goal</span></div></div>
+        </div>
+        <div class="section-heading"><h2>Your day at a glance</h2><span class="subtle">Today</span></div>
+        <div class="quick-grid">
+          <button class="quick-card pink" data-go="food"><span class="quick-icon">♡</span><b>Food journal</b><small>Log a meal</small></button>
+          <button class="quick-card yellow" data-go="body"><span class="quick-icon">◌</span><b>My body</b><small>Measurements & progress</small></button>
+          <button class="quick-card sage" data-go="move"><span class="quick-icon">↗</span><b>Movement</b><small>Record activity</small></button>
+          <button class="quick-card blue" data-go="plan"><span class="quick-icon">▤</span><b>Meal plan</b><small>Plan your week</small></button>
+        </div>
+        <div class="soft-card">
+          <div class="section-heading"><h2>A gentle reminder</h2><span class="tiny-heart">♡</span></div>
+          <p class="reminder">Progress isn't all-or-nothing. Every small choice is part of your journey.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-food">
+        <div class="page-heading"><p class="eyebrow">NOURISH YOURSELF</p><h1>Food journal</h1><p class="muted">A look at your day, one meal at a time.</p></div>
+        <div class="chart-card">
+          <div class="section-heading"><h2>Today's calorie breakdown</h2><span class="subtle" id="chartTotalLabel">0 kcal</span></div>
+          <div class="chart-layout">
+            <div class="pie-wrap"><div class="pie-chart" id="mealPie"><div class="pie-hole"><strong id="pieTotal">0</strong><span>calories</span></div></div></div>
+            <div class="legend" id="mealLegend"></div>
+          </div>
+          <p class="chart-hint">Tap a meal below to see what you've logged.</p>
+        </div>
+        <div class="section-heading meal-title"><h2>Meals</h2><button class="text-button" id="addFoodTop">＋ Add food</button></div>
+        <div id="mealCards" class="meal-list"></div>
+        <div class="soft-card goal-card">
+          <div><span class="eyebrow">DAILY GOAL</span><h2><span id="foodGoalLabel">2,000</span> kcal</h2></div>
+          <label class="goal-edit">Edit goal <input id="calorieGoal" type="number" min="500" max="6000" step="50" value="2000"></label>
+        </div>
+      </section>
+
+      <section class="page" id="page-plan">
+        <div class="page-heading"><p class="eyebrow">MAKE SPACE FOR WHAT YOU LOVE</p><h1>Meal plan</h1><p class="muted">A little planning can make the week feel easier.</p></div>
+        <div class="soft-card"><h2>This week's plan</h2><p class="muted">Your meal planner is ready for your favourite meals and recipes.</p><button class="primary-button" id="addPlan">＋ Add a meal idea</button></div>
+        <div id="planList" class="plan-list"></div>
+        <div class="soft-card"><h2>Shopping list</h2><p class="muted">Add ingredients as you plan meals. Your list will live here.</p><textarea id="shoppingNotes" placeholder="Add shopping items…"></textarea><button class="secondary-button" id="saveShopping">Save shopping list</button></div>
+      </section>
+
+      <section class="page" id="page-move">
+        <div class="page-heading"><p class="eyebrow">MOVE IN A WAY YOU ENJOY</p><h1>Movement</h1><p class="muted">It all counts. Find what feels good today.</p></div>
+        <div class="soft-card"><h2>Log an activity</h2><div class="form-grid"><label>Activity<input id="activityName" placeholder="e.g. Walking"></label><label>Minutes<input id="activityMinutes" type="number" min="1" placeholder="30"></label></div><button class="primary-button" id="addActivity">＋ Save activity</button></div>
+        <div class="section-heading"><h2>Recent movement</h2></div><div id="activityList" class="meal-list"></div>
+      </section>
+
+      <section class="page" id="page-body">
+        <div class="page-heading"><p class="eyebrow">YOUR BODY, YOUR JOURNEY</p><h1>My Body</h1><p class="muted">A visual record of your measurements and progress.</p></div>
+        <div class="compare-card">
+          <div class="compare-head"><div><span class="eyebrow">BODY JOURNEY</span><h2>Current & goal</h2></div><span class="approx-tag">Illustrative</span></div>
+          <div class="silhouette-grid">
+            <div class="silhouette-panel"><span class="silhouette-label">CURRENT</span><svg viewBox="0 0 130 245" class="body-svg" aria-label="Illustrative current body silhouette"><path class="body-shape current-shape" d="M65 12 C52 12 45 22 45 35 C45 47 51 53 54 59 C43 64 32 70 29 84 L23 119 C21 132 30 137 37 127 L47 91 L48 122 C48 139 43 158 43 177 L39 225 C38 237 52 239 55 227 L64 177 L74 227 C77 239 91 237 90 225 L86 177 C86 158 81 139 82 122 L83 91 L93 127 C100 137 109 132 107 119 L101 84 C98 70 87 64 76 59 C79 53 85 47 85 35 C85 22 78 12 65 12Z"/></svg><span class="silhouette-note">Based on your latest measurements</span></div>
+            <div class="silhouette-panel goal-panel"><span class="silhouette-label">GOAL</span><svg viewBox="0 0 130 245" class="body-svg" aria-label="Illustrative goal body silhouette"><path class="body-shape goal-shape" d="M65 12 C52 12 45 22 45 35 C45 47 51 53 55 59 C47 64 40 70 38 84 L34 119 C33 131 40 136 46 127 L53 91 L54 122 C54 139 50 158 50 177 L47 225 C46 237 58 239 60 227 L65 177 L70 227 C72 239 84 237 83 225 L80 177 C80 158 76 139 76 122 L77 91 L84 127 C90 136 97 131 96 119 L92 84 C90 70 83 64 75 59 C79 53 85 47 85 35 C85 22 78 12 65 12Z"/></svg><span class="silhouette-note">An approximate visual guide</span></div>
+          </div>
+          <p class="fine-print">Illustrations are symbolic, not a prediction. Bodies change in different ways and proportions.</p>
+        </div>
+        <div class="soft-card"><div class="section-heading"><h2>Your measurements</h2><button class="text-button" id="saveMeasurements">Save</button></div><div class="measurement-grid">
+          <label>Height (cm)<input id="height" type="number" placeholder="163"></label>
+          <label>Current weight (kg)<input id="weight" type="number" step="0.1" placeholder="—"></label>
+          <label>Goal weight (kg)<input id="goalWeight" type="number" step="0.1" placeholder="—"></label>
+          <label>Chest (cm)<input id="chest" type="number" step="0.1" placeholder="—"></label>
+          <label>Waist (cm)<input id="waist" type="number" step="0.1" placeholder="—"></label>
+          <label>Hips (cm)<input id="hips" type="number" step="0.1" placeholder="—"></label>
+          <label>Thigh (cm)<input id="thigh" type="number" step="0.1" placeholder="—"></label>
+          <label>Arm (cm)<input id="arm" type="number" step="0.1" placeholder="—"></label>
+        </div><p class="muted small" id="measurementStatus">Your entries are saved on this device.</p></div>
+        <div class="soft-card"><h2>Progress over time</h2><p class="muted">Your measurement history will build as you save updates.</p><div id="measurementHistory" class="history-empty">Your first check-in will appear here.</div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item selected" data-tab="today"><span>⌂</span><small>Today</small></button>
+      <button class="nav-item" data-tab="food"><span>♡</span><small>Food</small></button>
+      <button class="nav-item" data-tab="plan"><span>▤</span><small>Plan</small></button>
+      <button class="nav-item" data-tab="move"><span>↗</span><small>Move</small></button>
+      <button class="nav-item" data-tab="body"><span>◯</span><small>My Body</small></button>
+    </nav>
+  </div>
+
+  <dialog id="foodDialog">
+    <form method="dialog" id="foodForm">
+      <div class="dialog-head"><div><span class="eyebrow">ADD TO YOUR JOURNAL</span><h2>What did you have?</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div>
+      <label>Meal<select id="foodMeal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option></select></label>
+      <label>Food or drink<input id="foodName" placeholder="e.g. Scrambled eggs on toast" required></label>
+      <label>Calories (kcal)<input id="foodCalories" type="number" min="0" max="5000" placeholder="350" required></label>
+      <button class="primary-button full" id="saveFood" value="default">Add to food journal</button>
+    </form>
+  </dialog>
+  <dialog id="mealDialog"><div class="dialog-head"><div><span class="eyebrow">MEAL DETAILS</span><h2 id="mealDialogTitle">Breakfast</h2></div><button class="close-button" id="closeMealDialog">×</button></div><div id="mealDialogItems"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
