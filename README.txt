@@ -1,25 +1,10 @@
-MORROW — NEXT BUILD
+MORROW — iPHONE LAYOUT FIX
 
-Files to upload to the root of your existing GitHub repository:
-- index.html
-- style.css
-- app.js
-- manifest.json
-- sw.js
-- icon.svg
+Upload and replace the existing files in your GitHub repository with the files in this folder.
+Keep all files at the repository root (not inside an extra folder).
 
-Features in this build:
-- Today dashboard
-- Food journal with interactive daily calorie pie chart by meal
-- Tap meal cards to see foods and remove entries
-- Editable daily calorie goal
-- Meal planning list and shopping notes
-- Activity logging
-- My Body screen with illustrative current/goal silhouettes and editable measurements
-- Local device storage and basic offline caching
+Files to replace: index.html, style.css, app.js, sw.js, manifest.json, icon.svg.
 
-IMPORTANT:
-This is a personal-use web app prototype/PWA, not a native iOS app.
-Entries are stored locally in the browser on this device. They do not sync between devices.
-The body illustrations are illustrative and do not predict exact body shape.
-The food database/search and Apple Health integration are not included yet.
+This update improves iPhone spacing, hides the bottom navigation while scrolling down or entering form fields, and makes the illustrative current/goal silhouettes respond gently to entered measurements and goal weight. The silhouettes remain illustrative, not predictive.
+
+After committing, wait for Netlify to publish the new deploy. Then open your Netlify site and refresh. If the old version remains, close the tab and reopen the site.

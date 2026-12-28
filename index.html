@@ -14,7 +14,7 @@
     <header class="topbar">
       <div>
         <div class="brand">morrow<span class="brand-dot">.</span></div>
-        <div class="tagline">YOUR JOURNEY. YOUR PACE.</div>
+        <div class="tagline">your journey. your pace.</div>
       </div>
       <div class="date-pill" id="todayDate"></div>
     </header>
@@ -50,7 +50,7 @@
       </section>
 
       <section class="page" id="page-food">
-        <div class="page-heading"><p class="eyebrow">NOURISH YOURSELF</p><h1>Food journal</h1><p class="muted">A look at your day, one meal at a time.</p></div>
+        <div class="page-heading"><p class="eyebrow">nourish yourself</p><h1>Food journal</h1><p class="muted">A look at your day, one meal at a time.</p></div>
         <div class="chart-card">
           <div class="section-heading"><h2>Today's calorie breakdown</h2><span class="subtle" id="chartTotalLabel">0 kcal</span></div>
           <div class="chart-layout">
@@ -62,7 +62,7 @@
         <div class="section-heading meal-title"><h2>Meals</h2><button class="text-button" id="addFoodTop">＋ Add food</button></div>
         <div id="mealCards" class="meal-list"></div>
         <div class="soft-card goal-card">
-          <div><span class="eyebrow">DAILY GOAL</span><h2><span id="foodGoalLabel">2,000</span> kcal</h2></div>
+          <div><span class="eyebrow">daily goal</span><h2><span id="foodGoalLabel">2,000</span> kcal</h2></div>
           <label class="goal-edit">Edit goal <input id="calorieGoal" type="number" min="500" max="6000" step="50" value="2000"></label>
         </div>
       </section>
@@ -75,18 +75,18 @@
       </section>
 
       <section class="page" id="page-move">
-        <div class="page-heading"><p class="eyebrow">MOVE IN A WAY YOU ENJOY</p><h1>Movement</h1><p class="muted">It all counts. Find what feels good today.</p></div>
+        <div class="page-heading"><p class="eyebrow">move in a way you enjoy</p><h1>Movement</h1><p class="muted">It all counts. Find what feels good today.</p></div>
         <div class="soft-card"><h2>Log an activity</h2><div class="form-grid"><label>Activity<input id="activityName" placeholder="e.g. Walking"></label><label>Minutes<input id="activityMinutes" type="number" min="1" placeholder="30"></label></div><button class="primary-button" id="addActivity">＋ Save activity</button></div>
         <div class="section-heading"><h2>Recent movement</h2></div><div id="activityList" class="meal-list"></div>
       </section>
 
       <section class="page" id="page-body">
-        <div class="page-heading"><p class="eyebrow">YOUR BODY, YOUR JOURNEY</p><h1>My Body</h1><p class="muted">A visual record of your measurements and progress.</p></div>
+        <div class="page-heading"><p class="eyebrow">your body, your journey</p><h1>My Body</h1><p class="muted">A visual record of your measurements and progress.</p></div>
         <div class="compare-card">
-          <div class="compare-head"><div><span class="eyebrow">BODY JOURNEY</span><h2>Current & goal</h2></div><span class="approx-tag">Illustrative</span></div>
+          <div class="compare-head"><div><span class="eyebrow">body journey</span><h2>Current & goal</h2></div><span class="approx-tag">Illustrative</span></div>
           <div class="silhouette-grid">
-            <div class="silhouette-panel"><span class="silhouette-label">CURRENT</span><svg viewBox="0 0 130 245" class="body-svg" aria-label="Illustrative current body silhouette"><path class="body-shape current-shape" d="M65 12 C52 12 45 22 45 35 C45 47 51 53 54 59 C43 64 32 70 29 84 L23 119 C21 132 30 137 37 127 L47 91 L48 122 C48 139 43 158 43 177 L39 225 C38 237 52 239 55 227 L64 177 L74 227 C77 239 91 237 90 225 L86 177 C86 158 81 139 82 122 L83 91 L93 127 C100 137 109 132 107 119 L101 84 C98 70 87 64 76 59 C79 53 85 47 85 35 C85 22 78 12 65 12Z"/></svg><span class="silhouette-note">Based on your latest measurements</span></div>
-            <div class="silhouette-panel goal-panel"><span class="silhouette-label">GOAL</span><svg viewBox="0 0 130 245" class="body-svg" aria-label="Illustrative goal body silhouette"><path class="body-shape goal-shape" d="M65 12 C52 12 45 22 45 35 C45 47 51 53 55 59 C47 64 40 70 38 84 L34 119 C33 131 40 136 46 127 L53 91 L54 122 C54 139 50 158 50 177 L47 225 C46 237 58 239 60 227 L65 177 L70 227 C72 239 84 237 83 225 L80 177 C80 158 76 139 76 122 L77 91 L84 127 C90 136 97 131 96 119 L92 84 C90 70 83 64 75 59 C79 53 85 47 85 35 C85 22 78 12 65 12Z"/></svg><span class="silhouette-note">An approximate visual guide</span></div>
+            <div class="silhouette-panel"><span class="silhouette-label">CURRENT</span><svg viewBox="0 0 130 245" class="body-svg" aria-label="Illustrative current body silhouette"><path id="currentSilhouette" class="body-shape current-shape" d="M65 12 C51 12 44 23 44 36 C44 48 50 55 55 60 C43 65 34 73 31 87 L25 119 C23 132 31 139 38 128 L47 94 L49 125 C50 143 45 160 43 179 L39 225 C38 237 52 240 55 227 L65 177 L75 227 C78 240 92 237 91 225 L87 179 C85 160 80 143 81 125 L83 94 L92 128 C99 139 107 132 105 119 L99 87 C96 73 87 65 75 60 C80 55 86 48 86 36 C86 23 79 12 65 12Z"/></svg><span class="silhouette-note">Approximate current shape</span></div>
+            <div class="silhouette-panel goal-panel"><span class="silhouette-label">GOAL</span><svg viewBox="0 0 130 245" class="body-svg" aria-label="Illustrative goal body silhouette"><path id="goalSilhouette" class="body-shape goal-shape" d="M65 12 C51 12 44 23 44 36 C44 48 50 55 55 60 C43 65 34 73 31 87 L25 119 C23 132 31 139 38 128 L47 94 L49 125 C50 143 45 160 43 179 L39 225 C38 237 52 240 55 227 L65 177 L75 227 C78 240 92 237 91 225 L87 179 C85 160 80 143 81 125 L83 94 L92 128 C99 139 107 132 105 119 L99 87 C96 73 87 65 75 60 C80 55 86 48 86 36 C86 23 79 12 65 12Z"/></svg><span class="silhouette-note">Illustrative goal shape</span></div>
           </div>
           <p class="fine-print">Illustrations are symbolic, not a prediction. Bodies change in different ways and proportions.</p>
         </div>
