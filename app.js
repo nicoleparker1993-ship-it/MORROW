@@ -5,6 +5,14 @@ const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fa
 let entries=load("morrow_food",[]);
 let activities=load("morrow_activities",[]);
 let measurements=load("morrow_measurements",{});
+let weighIns=load("morrow_weighins",null);
+if(!Array.isArray(weighIns)){
+  weighIns=[];
+  if(Number(measurements.weight)>0){
+    weighIns.push({weight:Number(measurements.weight),date:measurements.savedAt||new Date().toLocaleDateString("en-AU"),timestamp:Date.now()});
+    save("morrow_weighins",weighIns);
+  }
+}
 let goal=Number(load("morrow_goal",2000));
 let plans=load("morrow_plans",[]);
 let shopping=load("morrow_shopping","");
@@ -36,22 +44,56 @@ $("closeMealDialog").addEventListener("click",()=>$("mealDialog").close());
 $("calorieGoal").addEventListener("change",e=>{let n=Number(e.target.value);if(n>=500&&n<=6000){goal=n;save("morrow_goal",goal);renderFood();}});
 $("addActivity").addEventListener("click",()=>{let name=$("activityName").value.trim(),minutes=Number($("activityMinutes").value);if(!name||minutes<1)return;activities.unshift({name,minutes,date:new Date().toLocaleDateString("en-AU")});save("morrow_activities",activities);$("activityName").value="";$("activityMinutes").value="";renderActivities();});
 function renderActivities(){$("activityList").innerHTML=activities.length?activities.map(a=>`<div class="meal-card"><span class="meal-info"><b>${escapeHtml(a.name)}</b><small>${a.date}</small></span><b class="meal-kcal">${a.minutes} min</b></div>`).join(""):`<p class="muted">Your activities will appear here.</p>`;}
-$("saveMeasurements").addEventListener("click",()=>{let keys=["height","weight","goalWeight","chest","waist","hips","thigh","arm"];keys.forEach(k=>{let v=$(k).value;if(v!=="")measurements[k]=Number(v)});measurements.savedAt=new Date().toLocaleDateString("en-AU");save("morrow_measurements",measurements);$("measurementStatus").textContent="Saved on this device · "+measurements.savedAt;renderHistory();});
+$("saveMeasurements").addEventListener("click",()=>{
+  ["height","chest","waist","hips","thigh","arm"].forEach(k=>{let v=$(k).value;if(v!=="")measurements[k]=Number(v)});
+  measurements.measurementsSavedAt=new Date().toLocaleDateString("en-AU");
+  save("morrow_measurements",measurements);
+  $("measurementStatus").textContent="Measurements saved · "+measurements.measurementsSavedAt;
+});
 
-function updateSilhouettes(){
- const current=$("currentSilhouette"), target=$("goalSilhouette");
- const n=k=>Number(measurements[k]||$(k)?.value||0);
- const chest=n("chest"),waist=n("waist"),hips=n("hips"),weight=n("weight"),goalWeight=n("goalWeight");
- // Proportions are illustrative only: measurements gently alter width, not body-fat distribution.
- const base=(chest&&waist&&hips)?(chest+waist+hips)/3:0;
- const currentScale=base?Math.max(.82,Math.min(1.22,base/112)):1;
- const goalScale=(weight>0&&goalWeight>0)?Math.max(.72,Math.min(1,currentScale*Math.sqrt(goalWeight/weight))):currentScale*.92;
- if(current)current.setAttribute("transform",`translate(65 0) scale(${currentScale.toFixed(3)} 1) translate(-65 0)`);
- if(target)target.setAttribute("transform",`translate(65 0) scale(${goalScale.toFixed(3)} 1) translate(-65 0)`);
+$("saveWeighIn").addEventListener("click",()=>{
+  const weight=Number($("weight").value);
+  const goalWeight=Number($("goalWeight").value);
+  if(!Number.isFinite(weight)||weight<=0||weight>500){$("weighInStatus").textContent="Please enter a valid weight in kg.";return;}
+  if(goalWeight>0){measurements.goalWeight=goalWeight;save("morrow_measurements",measurements);}
+  const now=new Date();
+  weighIns.push({weight,date:now.toLocaleDateString("en-AU",{day:"numeric",month:"short",year:"numeric"}),timestamp:now.getTime()});
+  weighIns.sort((a,b)=>a.timestamp-b.timestamp);
+  save("morrow_weighins",weighIns);
+  $("weighInStatus").textContent="Weigh-in saved · "+weighIns[weighIns.length-1].date;
+  renderWeightProgress();
+});
+
+function renderWeightProgress(){
+  const sorted=[...weighIns].sort((a,b)=>a.timestamp-b.timestamp);
+  const summary=$("weightSummary"),chart=$("weightChart");
+  if(!sorted.length){
+    summary.innerHTML="";
+    chart.innerHTML='<p class="history-empty">Your first weigh-in will appear here. Add your weight above to start your chart.</p>';
+    return;
+  }
+  const first=sorted[0].weight,last=sorted[sorted.length-1].weight;
+  const change=last-first;
+  const changeText=(change<0?"−":change>0?"+":"")+Math.abs(change).toFixed(1)+" kg";
+  summary.innerHTML=`<div class="weight-stat"><span>Latest</span><strong>${last.toFixed(1)} <small>kg</small></strong></div><div class="weight-stat"><span>Change since first</span><strong class="${change<=0?"weight-down":"weight-up"}">${changeText}</strong></div><div class="weight-stat"><span>Check-ins</span><strong>${sorted.length}</strong></div>`;
+  const values=sorted.map(x=>x.weight);
+  const min=Math.min(...values),max=Math.max(...values);
+  const spread=Math.max(2,max-min);
+  const floor=Math.max(0,min-spread*.35);
+  const ceiling=max+spread*.35;
+  chart.innerHTML=`<div class="bar-chart" role="img" aria-label="Weight progress chart with ${sorted.length} weigh-ins">${sorted.map((item,i)=>{
+    const height=Math.max(12,((item.weight-floor)/(ceiling-floor))*100);
+    return `<div class="bar-column"><span class="bar-value">${item.weight.toFixed(1)}</span><div class="bar-track"><div class="bar-fill" style="height:${height}%"></div></div><span class="bar-date">${escapeHtml(item.date)}</span></div>`;
+  }).join("")}</div><p class="chart-hint">Your chart updates each time you save a new weigh-in. Fortnightly check-ins are a helpful rhythm, but you can record whenever you need to.</p>`;
 }
 
-function initMeasurements(){["height","weight","goalWeight","chest","waist","hips","thigh","arm"].forEach(k=>{if(measurements[k]!=null)$(k).value=measurements[k]});if(measurements.savedAt)$("measurementStatus").textContent="Last saved "+measurements.savedAt;renderHistory();updateSilhouettes();}
-function renderHistory(){$("measurementHistory").textContent=measurements.savedAt?`Last check-in · ${measurements.savedAt} · Weight ${measurements.weight??"—"} kg · Waist ${measurements.waist??"—"} cm · Hips ${measurements.hips??"—"} cm`:"Your first check-in will appear here.";}
+function initMeasurements(){
+  ["height","chest","waist","hips","thigh","arm"].forEach(k=>{if(measurements[k]!=null)$(k).value=measurements[k]});
+  if(measurements.goalWeight!=null)$("goalWeight").value=measurements.goalWeight;
+  if(measurements.measurementsSavedAt)$("measurementStatus").textContent="Last saved "+measurements.measurementsSavedAt;
+  if(weighIns.length){$("weight").value=weighIns[weighIns.length-1].weight;$("weighInStatus").textContent="Last weigh-in · "+weighIns[weighIns.length-1].date;}
+  renderWeightProgress();
+}
 $("addPlan").addEventListener("click",()=>{let idea=prompt("What meal would you like to plan?");if(idea&&idea.trim()){plans.push(idea.trim());save("morrow_plans",plans);renderPlans();}});
 function renderPlans(){$("planList").innerHTML=plans.map((p,i)=>`<div class="plan-row">♡　${escapeHtml(p)} <button class="text-button" data-plan-delete="${i}">Remove</button></div>`).join("")||`<p class="muted">Your planned meals will appear here.</p>`;document.querySelectorAll("[data-plan-delete]").forEach(b=>b.addEventListener("click",()=>{plans.splice(Number(b.dataset.planDelete),1);save("morrow_plans",plans);renderPlans();}));}
 $("shoppingNotes").value=shopping;$("saveShopping").addEventListener("click",()=>{shopping=$("shoppingNotes").value;save("morrow_shopping",shopping);$("saveShopping").textContent="Saved ✓";setTimeout(()=>$("saveShopping").textContent="Save shopping list",1500);});

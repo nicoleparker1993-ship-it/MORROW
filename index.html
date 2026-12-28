@@ -23,7 +23,6 @@
       <section class="page active" id="page-today">
         <div class="welcome">
           <div>
-            <p class="eyebrow">A LITTLE PROGRESS, EVERY DAY</p>
             <h1>Today, at your pace.</h1>
           </div>
           <div class="heart-mark">♡</div>
@@ -50,7 +49,7 @@
       </section>
 
       <section class="page" id="page-food">
-        <div class="page-heading"><p class="eyebrow">nourish yourself</p><h1>Food journal</h1><p class="muted">A look at your day, one meal at a time.</p></div>
+        <div class="page-heading"><h1>Food journal</h1><p class="muted">A look at your day, one meal at a time.</p></div>
         <div class="chart-card">
           <div class="section-heading"><h2>Today's calorie breakdown</h2><span class="subtle" id="chartTotalLabel">0 kcal</span></div>
           <div class="chart-layout">
@@ -68,39 +67,49 @@
       </section>
 
       <section class="page" id="page-plan">
-        <div class="page-heading"><p class="eyebrow">MAKE SPACE FOR WHAT YOU LOVE</p><h1>Meal plan</h1><p class="muted">A little planning can make the week feel easier.</p></div>
+        <div class="page-heading"><h1>Meal plan</h1><p class="muted">A little planning can make the week feel easier.</p></div>
         <div class="soft-card"><h2>This week's plan</h2><p class="muted">Your meal planner is ready for your favourite meals and recipes.</p><button class="primary-button" id="addPlan">＋ Add a meal idea</button></div>
         <div id="planList" class="plan-list"></div>
         <div class="soft-card"><h2>Shopping list</h2><p class="muted">Add ingredients as you plan meals. Your list will live here.</p><textarea id="shoppingNotes" placeholder="Add shopping items…"></textarea><button class="secondary-button" id="saveShopping">Save shopping list</button></div>
       </section>
 
       <section class="page" id="page-move">
-        <div class="page-heading"><p class="eyebrow">move in a way you enjoy</p><h1>Movement</h1><p class="muted">It all counts. Find what feels good today.</p></div>
+        <div class="page-heading"><h1>Movement</h1><p class="muted">It all counts. Find what feels good today.</p></div>
         <div class="soft-card"><h2>Log an activity</h2><div class="form-grid"><label>Activity<input id="activityName" placeholder="e.g. Walking"></label><label>Minutes<input id="activityMinutes" type="number" min="1" placeholder="30"></label></div><button class="primary-button" id="addActivity">＋ Save activity</button></div>
         <div class="section-heading"><h2>Recent movement</h2></div><div id="activityList" class="meal-list"></div>
       </section>
 
       <section class="page" id="page-body">
-        <div class="page-heading"><p class="eyebrow">your body, your journey</p><h1>My Body</h1><p class="muted">A visual record of your measurements and progress.</p></div>
-        <div class="compare-card">
-          <div class="compare-head"><div><span class="eyebrow">body journey</span><h2>Current & goal</h2></div><span class="approx-tag">Illustrative</span></div>
-          <div class="silhouette-grid">
-            <div class="silhouette-panel"><span class="silhouette-label">CURRENT</span><svg viewBox="0 0 130 245" class="body-svg" aria-label="Illustrative current body silhouette"><path id="currentSilhouette" class="body-shape current-shape" d="M65 12 C51 12 44 23 44 36 C44 48 50 55 55 60 C43 65 34 73 31 87 L25 119 C23 132 31 139 38 128 L47 94 L49 125 C50 143 45 160 43 179 L39 225 C38 237 52 240 55 227 L65 177 L75 227 C78 240 92 237 91 225 L87 179 C85 160 80 143 81 125 L83 94 L92 128 C99 139 107 132 105 119 L99 87 C96 73 87 65 75 60 C80 55 86 48 86 36 C86 23 79 12 65 12Z"/></svg><span class="silhouette-note">Approximate current shape</span></div>
-            <div class="silhouette-panel goal-panel"><span class="silhouette-label">GOAL</span><svg viewBox="0 0 130 245" class="body-svg" aria-label="Illustrative goal body silhouette"><path id="goalSilhouette" class="body-shape goal-shape" d="M65 12 C51 12 44 23 44 36 C44 48 50 55 55 60 C43 65 34 73 31 87 L25 119 C23 132 31 139 38 128 L47 94 L49 125 C50 143 45 160 43 179 L39 225 C38 237 52 240 55 227 L65 177 L75 227 C78 240 92 237 91 225 L87 179 C85 160 80 143 81 125 L83 94 L92 128 C99 139 107 132 105 119 L99 87 C96 73 87 65 75 60 C80 55 86 48 86 36 C86 23 79 12 65 12Z"/></svg><span class="silhouette-note">Illustrative goal shape</span></div>
+        <div class="page-heading"><h1>My Body</h1><p class="muted">Your progress, one check-in at a time.</p></div>
+
+        <div class="soft-card weighin-card">
+          <div class="section-heading"><div><h2>Fortnightly weigh-in</h2><p class="muted">Add a new check-in every two weeks.</p></div></div>
+          <div class="weighin-inputs">
+            <label>Current weight (kg)<input id="weight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 113.0" inputmode="decimal"></label>
+            <label>Goal weight (kg)<input id="goalWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 80" inputmode="decimal"></label>
           </div>
-          <p class="fine-print">Illustrations are symbolic, not a prediction. Bodies change in different ways and proportions.</p>
+          <button class="primary-button full" id="saveWeighIn">＋ Save weigh-in</button>
+          <p class="muted small" id="weighInStatus">Your weigh-ins are saved on this device.</p>
         </div>
-        <div class="soft-card"><div class="section-heading"><h2>Your measurements</h2><button class="text-button" id="saveMeasurements">Save</button></div><div class="measurement-grid">
-          <label>Height (cm)<input id="height" type="number" placeholder="163"></label>
-          <label>Current weight (kg)<input id="weight" type="number" step="0.1" placeholder="—"></label>
-          <label>Goal weight (kg)<input id="goalWeight" type="number" step="0.1" placeholder="—"></label>
-          <label>Chest (cm)<input id="chest" type="number" step="0.1" placeholder="—"></label>
-          <label>Waist (cm)<input id="waist" type="number" step="0.1" placeholder="—"></label>
-          <label>Hips (cm)<input id="hips" type="number" step="0.1" placeholder="—"></label>
-          <label>Thigh (cm)<input id="thigh" type="number" step="0.1" placeholder="—"></label>
-          <label>Arm (cm)<input id="arm" type="number" step="0.1" placeholder="—"></label>
-        </div><p class="muted small" id="measurementStatus">Your entries are saved on this device.</p></div>
-        <div class="soft-card"><h2>Progress over time</h2><p class="muted">Your measurement history will build as you save updates.</p><div id="measurementHistory" class="history-empty">Your first check-in will appear here.</div></div>
+
+        <div class="soft-card">
+          <div class="section-heading"><div><h2>Weight progress</h2><p class="muted">Each bar represents a saved weigh-in.</p></div></div>
+          <div class="weight-summary" id="weightSummary"></div>
+          <div id="weightChart" class="weight-chart"><p class="history-empty">Your first weigh-in will appear here.</p></div>
+        </div>
+
+        <div class="soft-card">
+          <div class="section-heading"><h2>Your measurements</h2><button class="text-button" id="saveMeasurements">Save</button></div>
+          <div class="measurement-grid">
+            <label>Height (cm)<input id="height" type="number" placeholder="163" inputmode="decimal"></label>
+            <label>Chest (cm)<input id="chest" type="number" step="0.1" placeholder="—" inputmode="decimal"></label>
+            <label>Waist (cm)<input id="waist" type="number" step="0.1" placeholder="—" inputmode="decimal"></label>
+            <label>Hips (cm)<input id="hips" type="number" step="0.1" placeholder="—" inputmode="decimal"></label>
+            <label>Thigh (cm)<input id="thigh" type="number" step="0.1" placeholder="—" inputmode="decimal"></label>
+            <label>Arm (cm)<input id="arm" type="number" step="0.1" placeholder="—" inputmode="decimal"></label>
+          </div>
+          <p class="muted small" id="measurementStatus">Your measurements are saved on this device.</p>
+        </div>
       </section>
     </main>
 
