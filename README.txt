@@ -1,11 +1,21 @@
-MORROW — iPHONE LAYOUT FIX
+MORROW — DAILY DATE NAVIGATION + BOTTOM NAV REDESIGN
 
-Upload and replace the existing files in your GitHub repository with the files in this folder.
-Keep all files at the repository root (not inside an extra folder).
+This is an update to the existing Morrow web/PWA project.
 
-Files to replace: index.html, style.css, app.js, sw.js, manifest.json, icon.svg.
+WHAT CHANGED
+- Added previous-day and next-day controls beside the date at the top of the app.
+- Tap the date to choose any day from the calendar.
+- Food entries are saved against the selected date and the calorie totals, meal breakdown and home dashboard update when the date changes.
+- Movement entries are saved against the selected date and the movement list filters to that day.
+- Existing food and movement records are migrated on first launch so they remain visible rather than disappearing.
+- Enlarged the bottom navigation and updated it to a soft blush/mauve palette with a plum selected tab.
+- Updated the service-worker cache version so deployed devices can receive the new files.
 
-This update improves iPhone spacing, hides the bottom navigation while scrolling down or entering form fields, and makes the illustrative current/goal silhouettes respond gently to entered measurements and goal weight. The silhouettes remain illustrative, not predictive.
+GITHUB / NETLIFY UPDATE
+1. Download and unzip this project.
+2. In your GitHub repository, replace the existing root files with these files. Keep them at the repository root, not inside an extra folder.
+3. Commit the changes and wait for Netlify to finish deploying.
+4. Reopen your app. If the old version is still showing, fully close the browser tab and reopen the site.
 
-After committing, wait for Netlify to publish the new deploy. Then open your Netlify site and refresh. If the old version remains, close the tab and reopen the site.
-\n\nLatest update: My Body now records dated weigh-ins and displays a fortnightly weight progress bar chart. The old body silhouette has been removed. Weigh-ins are stored locally on this device.\n
+DATA NOTE
+Food, movement, goals, measurements and weigh-ins continue to use this browser/device's local storage. This update does not add cloud sync between devices. Existing local data is not intentionally cleared.

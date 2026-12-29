@@ -16,7 +16,12 @@
         <div class="brand">morrow<span class="brand-dot">.</span></div>
         <div class="tagline">your journey. your pace.</div>
       </div>
-      <div class="date-pill" id="todayDate"></div>
+      <div class="date-switcher" aria-label="Choose day">
+        <button class="date-arrow" id="previousDay" type="button" aria-label="Previous day">‹</button>
+        <button class="date-pill" id="todayDate" type="button" aria-label="Choose date"></button>
+        <button class="date-arrow" id="nextDay" type="button" aria-label="Next day">›</button>
+        <input id="datePicker" class="date-picker" type="date" aria-label="Jump to a date">
+      </div>
     </header>
 
     <main id="appMain">
@@ -35,7 +40,7 @@
           </div>
           <div class="progress-ring" id="dailyRing"><div><strong id="ringPercent">0%</strong><span>of goal</span></div></div>
         </div>
-        <div class="section-heading"><h2>Your day at a glance</h2><span class="subtle">Today</span></div>
+        <div class="section-heading"><h2>Your day at a glance</h2><span class="subtle" id="homeDateLabel">Today</span></div>
         <div class="quick-grid">
           <button class="quick-card pink" data-go="food"><span class="quick-icon">♡</span><b>Food journal</b><small>Log a meal</small></button>
           <button class="quick-card yellow" data-go="body"><span class="quick-icon">◌</span><b>My body</b><small>Measurements & progress</small></button>
@@ -51,7 +56,7 @@
       <section class="page" id="page-food">
         <div class="page-heading"><h1>Food journal</h1><p class="muted">A look at your day, one meal at a time.</p></div>
         <div class="chart-card">
-          <div class="section-heading"><h2>Today's calorie breakdown</h2><span class="subtle" id="chartTotalLabel">0 kcal</span></div>
+          <div class="section-heading"><h2>Daily calorie breakdown</h2><span class="subtle" id="chartTotalLabel">0 kcal</span></div>
           <div class="chart-layout">
             <div class="pie-wrap"><div class="pie-chart" id="mealPie"><div class="pie-hole"><strong id="pieTotal">0</strong><span>calories</span></div></div></div>
             <div class="legend" id="mealLegend"></div>

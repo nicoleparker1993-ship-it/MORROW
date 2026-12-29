@@ -2,8 +2,19 @@ const COLORS={Breakfast:"#e99ab8",Lunch:"#f3d66d",Dinner:"#a9c59c",Snacks:"#a9c9
 const MEALS=Object.keys(COLORS);
 const $=id=>document.getElementById(id);
 const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
 let entries=load("morrow_food",[]);
 let activities=load("morrow_activities",[]);
+const isoDate=(d=new Date())=>{const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
+let selectedDate=isoDate();
+// Keep older entries visible by assigning undated legacy records to the day this build is first opened.
+let migrated=false;
+entries.forEach(e=>{if(!e.date){e.date=selectedDate;migrated=true;}});
+activities.forEach(a=>{if(!a.dateISO){
+  const parsed=a.date?new Date(a.date.split('/').reverse().join('-')):new Date();
+  a.dateISO=Number.isNaN(parsed.getTime())?selectedDate:isoDate(parsed);migrated=true;
+}});
+if(migrated){save("morrow_food",entries);save("morrow_activities",activities);}
 let measurements=load("morrow_measurements",{});
 let weighIns=load("morrow_weighins",null);
 if(!Array.isArray(weighIns)){
@@ -16,12 +27,24 @@ if(!Array.isArray(weighIns)){
 let goal=Number(load("morrow_goal",2000));
 let plans=load("morrow_plans",[]);
 let shopping=load("morrow_shopping","");
-const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
 const fmt=n=>Number(n||0).toLocaleString("en-AU");
-function dateLabel(){return new Date().toLocaleDateString("en-AU",{weekday:"long",day:"numeric",month:"long"});}
-$("todayDate").textContent=dateLabel();
-function totals(){return Object.fromEntries(MEALS.map(m=>[m,entries.filter(e=>e.meal===m).reduce((s,e)=>s+Number(e.calories),0)]));}
-function total(){return entries.reduce((s,e)=>s+Number(e.calories),0);}
+function dateLabel(value=selectedDate){return new Date(value+"T12:00:00").toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short",year:"numeric"});}
+function dayEntries(){return entries.filter(e=>e.date===selectedDate);}
+function dayActivities(){return activities.filter(a=>a.dateISO===selectedDate);}
+function renderDateControls(){
+  const today=isoDate();
+  $("todayDate").textContent=selectedDate===today?"Today · "+dateLabel():dateLabel();
+  $("datePicker").value=selectedDate;
+  $("homeDateLabel").textContent=selectedDate===today?"Today":dateLabel();
+}
+function changeDate(value){if(!value)return;selectedDate=value;renderDateControls();renderFood();renderActivities();updateHome();}
+$("previousDay").addEventListener("click",()=>{const d=new Date(selectedDate+"T12:00:00");d.setDate(d.getDate()-1);changeDate(isoDate(d));});
+$("nextDay").addEventListener("click",()=>{const d=new Date(selectedDate+"T12:00:00");d.setDate(d.getDate()+1);changeDate(isoDate(d));});
+$("todayDate").addEventListener("click",()=>$("datePicker").showPicker?$("datePicker").showPicker():$("datePicker").click());
+$("datePicker").addEventListener("change",e=>changeDate(e.target.value));
+renderDateControls();
+function totals(){const day=dayEntries();return Object.fromEntries(MEALS.map(m=>[m,day.filter(e=>e.meal===m).reduce((s,e)=>s+Number(e.calories),0)]));}
+function total(){return dayEntries().reduce((s,e)=>s+Number(e.calories),0);}
 function updateHome(){let t=total(),pct=Math.min(100,goal?Math.round(t/goal*100):0);$("todayCalories").textContent=fmt(t);$("remainingCalories").textContent=fmt(Math.max(0,goal-t));$("ringPercent").textContent=pct+"%";$("dailyRing").style.setProperty("--progress",pct+"%");}
 function renderFood(){
  const sums=totals(),t=total();$("pieTotal").textContent=fmt(t);$("chartTotalLabel").textContent=fmt(t)+" kcal";$("foodGoalLabel").textContent=fmt(goal);$("calorieGoal").value=goal;
@@ -32,18 +55,18 @@ function renderFood(){
  document.querySelectorAll("[data-meal]").forEach(b=>b.addEventListener("click",()=>showMeal(b.dataset.meal)));
  updateHome();
 }
-function showMeal(meal){let items=entries.filter(e=>e.meal===meal);$("mealDialogTitle").textContent=meal;$("mealDialogItems").innerHTML=items.length?items.map(e=>`<div class="food-entry"><span>${escapeHtml(e.name)}</span><b>${fmt(e.calories)} kcal</b><button data-delete="${e.id}">Remove</button></div>`).join(""):`<p class="muted">No foods logged for ${meal.toLowerCase()} yet.</p>`;$("mealDialog").showModal();document.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{entries=entries.filter(e=>e.id!==b.dataset.delete);save("morrow_food",entries);$("mealDialog").close();renderFood();}));}
+function showMeal(meal){let items=dayEntries().filter(e=>e.meal===meal);$("mealDialogTitle").textContent=meal;$("mealDialogItems").innerHTML=items.length?items.map(e=>`<div class="food-entry"><span>${escapeHtml(e.name)}</span><b>${fmt(e.calories)} kcal</b><button data-delete="${e.id}">Remove</button></div>`).join(""):`<p class="muted">No foods logged for ${meal.toLowerCase()} yet.</p>`;$("mealDialog").showModal();document.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>{entries=entries.filter(e=>e.id!==b.dataset.delete);save("morrow_food",entries);$("mealDialog").close();renderFood();}));}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function showTab(tab){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+tab));document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("selected",b.dataset.tab===tab));if(tab==="food")renderFood();}
 document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.go)));
 function openFood(){ $("foodDialog").showModal(); }
 $("addFoodTop").addEventListener("click",openFood);
-$("foodForm").addEventListener("submit",e=>{e.preventDefault();let name=$("foodName").value.trim(),cal=Number($("foodCalories").value),meal=$("foodMeal").value;if(!name||!Number.isFinite(cal)||cal<0)return;entries.push({id:Date.now().toString(),name,calories:cal,meal});save("morrow_food",entries);$("foodDialog").close();$("foodForm").reset();renderFood();});
+$("foodForm").addEventListener("submit",e=>{e.preventDefault();let name=$("foodName").value.trim(),cal=Number($("foodCalories").value),meal=$("foodMeal").value;if(!name||!Number.isFinite(cal)||cal<0)return;entries.push({id:Date.now().toString(),name,calories:cal,meal,date:selectedDate});save("morrow_food",entries);$("foodDialog").close();$("foodForm").reset();renderFood();});
 $("closeMealDialog").addEventListener("click",()=>$("mealDialog").close());
 $("calorieGoal").addEventListener("change",e=>{let n=Number(e.target.value);if(n>=500&&n<=6000){goal=n;save("morrow_goal",goal);renderFood();}});
-$("addActivity").addEventListener("click",()=>{let name=$("activityName").value.trim(),minutes=Number($("activityMinutes").value);if(!name||minutes<1)return;activities.unshift({name,minutes,date:new Date().toLocaleDateString("en-AU")});save("morrow_activities",activities);$("activityName").value="";$("activityMinutes").value="";renderActivities();});
-function renderActivities(){$("activityList").innerHTML=activities.length?activities.map(a=>`<div class="meal-card"><span class="meal-info"><b>${escapeHtml(a.name)}</b><small>${a.date}</small></span><b class="meal-kcal">${a.minutes} min</b></div>`).join(""):`<p class="muted">Your activities will appear here.</p>`;}
+$("addActivity").addEventListener("click",()=>{let name=$("activityName").value.trim(),minutes=Number($("activityMinutes").value);if(!name||minutes<1)return;activities.unshift({name,minutes,date:dateLabel(selectedDate),dateISO:selectedDate});save("morrow_activities",activities);$("activityName").value="";$("activityMinutes").value="";renderActivities();});
+function renderActivities(){const day=dayActivities();$("activityList").innerHTML=day.length?day.map(a=>`<div class="meal-card"><span class="meal-info"><b>${escapeHtml(a.name)}</b><small>${a.date}</small></span><b class="meal-kcal">${a.minutes} min</b></div>`).join(""):`<p class="muted">No movement logged for this day yet.</p>`;}
 $("saveMeasurements").addEventListener("click",()=>{
   ["height","chest","waist","hips","thigh","arm"].forEach(k=>{let v=$(k).value;if(v!=="")measurements[k]=Number(v)});
   measurements.measurementsSavedAt=new Date().toLocaleDateString("en-AU");
@@ -97,7 +120,7 @@ function initMeasurements(){
 $("addPlan").addEventListener("click",()=>{let idea=prompt("What meal would you like to plan?");if(idea&&idea.trim()){plans.push(idea.trim());save("morrow_plans",plans);renderPlans();}});
 function renderPlans(){$("planList").innerHTML=plans.map((p,i)=>`<div class="plan-row">♡　${escapeHtml(p)} <button class="text-button" data-plan-delete="${i}">Remove</button></div>`).join("")||`<p class="muted">Your planned meals will appear here.</p>`;document.querySelectorAll("[data-plan-delete]").forEach(b=>b.addEventListener("click",()=>{plans.splice(Number(b.dataset.planDelete),1);save("morrow_plans",plans);renderPlans();}));}
 $("shoppingNotes").value=shopping;$("saveShopping").addEventListener("click",()=>{shopping=$("shoppingNotes").value;save("morrow_shopping",shopping);$("saveShopping").textContent="Saved ✓";setTimeout(()=>$("saveShopping").textContent="Save shopping list",1500);});
-renderFood();renderActivities();renderPlans();initMeasurements();
+renderDateControls();renderFood();renderActivities();renderPlans();initMeasurements();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 
 let lastScroll=window.scrollY;let scrollTick=false;
