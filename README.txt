@@ -19,3 +19,10 @@ GITHUB / NETLIFY UPDATE
 
 DATA NOTE
 Food, movement, goals, measurements and weigh-ins continue to use this browser/device's local storage. This update does not add cloud sync between devices. Existing local data is not intentionally cleared.
+
+
+APP ICON RESTORE
+- Restored the Morrow heart artwork in the SVG icon.
+- Added PNG icons for Android/PWA and the iPhone Home Screen (apple-touch-icon.png).
+- Updated manifest icon declarations and the service-worker cache version.
+- After redeploying, remove the old Morrow Home Screen shortcut and add it again from Safari if iOS continues showing the previous icon.
